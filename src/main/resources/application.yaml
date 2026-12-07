@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: Finance
+
+
+  datasource:
+    driver-class-name: oracle.jdbc.OracleDriver
+    url: jdbc:oracle:thin:@localhost:1521:xe
+    username: spring
+    password: spring123
+
+  thymeleaf:
+    mode: HTML
+    prefix: classpath:/templates/
+    suffix: .html
+    cache: false
+    encoding: UTF-8
+
+
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
