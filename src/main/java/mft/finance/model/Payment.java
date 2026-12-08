@@ -4,8 +4,11 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
 import lombok.experimental.SuperBuilder;
+import mft.finance.enums.PaymentMethod;
+import mft.finance.enums.PaymentStatus;
+import mft.finance.enums.PaymentType;
+import mft.finance.enums.TreasuryAccountType;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -16,7 +19,6 @@ import java.time.LocalDate;
 @Getter
 @Setter
 @SuperBuilder
-@ToString
 public class Payment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,6 +29,9 @@ public class Payment {
 
     @Enumerated(EnumType.STRING)
     private PaymentType type;
+
+    @Enumerated(EnumType.STRING)
+    private TreasuryAccountType treasuryAccountType;
 
     @Enumerated(EnumType.STRING)
     private PaymentMethod method;

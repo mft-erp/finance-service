@@ -2,7 +2,7 @@ package mft.finance.dto;
 
 import lombok.*;
 import lombok.experimental.SuperBuilder;
-import mft.finance.model.AccountType;
+import mft.finance.enums.AccountType;
 
 @NoArgsConstructor
 @AllArgsConstructor

@@ -2,10 +2,6 @@ package mft.finance.dto;
 
 import lombok.*;
 import lombok.experimental.SuperBuilder;
-import mft.finance.model.JournalEntry;
-import mft.finance.model.PaymentMethod;
-import mft.finance.model.PaymentType;
-import mft.finance.model.TreasuryAccount;
 
 import java.time.LocalDate;
 

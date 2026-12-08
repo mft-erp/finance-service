@@ -1,4 +1,4 @@
-package mft.finance.model;
+package mft.finance.enums;
 
 public enum PaymentMethod {
     CASH,

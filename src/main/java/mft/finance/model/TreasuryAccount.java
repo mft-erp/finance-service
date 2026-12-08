@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 import lombok.experimental.SuperBuilder;
+import mft.finance.enums.TreasuryAccountType;
 
 import java.util.List;
 
@@ -15,7 +16,6 @@ import java.util.List;
 @Getter
 @Setter
 @SuperBuilder
-@ToString
 public class TreasuryAccount {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

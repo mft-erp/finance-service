@@ -4,8 +4,8 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
 import lombok.experimental.SuperBuilder;
+import mft.finance.enums.AccountType;
 
 import java.util.List;
 
@@ -15,7 +15,6 @@ import java.util.List;
 @Getter
 @Setter
 @SuperBuilder
-@ToString
 public class Account {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,7 +32,7 @@ public class Account {
     @Column(name = "active")
     private Boolean active;
 
-    @OneToOne(fetch = FetchType.LAZY, mappedBy = "ledgerAccount")
+    @OneToOne(mappedBy = "ledgerAccount")
     private TreasuryAccount treasuryAccount;
 
     @ManyToOne(fetch = FetchType.LAZY)

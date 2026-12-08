@@ -2,10 +2,7 @@ package mft.finance.dto;
 
 import lombok.*;
 import lombok.experimental.SuperBuilder;
-import mft.finance.model.Payment;
-import mft.finance.model.TreasuryAccountType;
-
-import java.util.List;
+import mft.finance.enums.TreasuryAccountType;
 
 @NoArgsConstructor
 @AllArgsConstructor

@@ -2,7 +2,7 @@ package mft.finance.dto;
 
 import lombok.*;
 import lombok.experimental.SuperBuilder;
-import mft.finance.model.EntrySide;
+import mft.finance.enums.EntrySide;
 
 import java.math.BigDecimal;
 

@@ -4,8 +4,8 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
 import lombok.experimental.SuperBuilder;
+import mft.finance.enums.EntrySide;
 
 import java.math.BigDecimal;
 
@@ -15,7 +15,6 @@ import java.math.BigDecimal;
 @Getter
 @Setter
 @SuperBuilder
-@ToString
 public class JournalEntryLine {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

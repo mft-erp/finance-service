@@ -16,7 +16,6 @@ import java.util.List;
 @Getter
 @Setter
 @SuperBuilder
-@ToString
 public class FiscalPeriod {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
