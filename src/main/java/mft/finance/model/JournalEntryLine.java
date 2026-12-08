@@ -15,10 +15,7 @@ import java.math.BigDecimal;
 @Getter
 @Setter
 @SuperBuilder
-public class JournalEntryLine {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class JournalEntryLine extends BaseEntity{
 
     @Column(name = "amount", length = 100, nullable = false)
     private BigDecimal amount;

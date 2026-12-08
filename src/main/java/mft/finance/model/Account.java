@@ -15,10 +15,7 @@ import java.util.List;
 @Getter
 @Setter
 @SuperBuilder
-public class Account {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class Account extends  BaseEntity {
 
     @Column(name = "code", length = 50, nullable = false)
     private String code;

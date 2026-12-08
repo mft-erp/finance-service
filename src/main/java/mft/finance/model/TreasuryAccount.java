@@ -16,10 +16,7 @@ import java.util.List;
 @Getter
 @Setter
 @SuperBuilder
-public class TreasuryAccount {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class TreasuryAccount extends BaseEntity{
 
     @Enumerated(EnumType.STRING)
     private TreasuryAccountType type;

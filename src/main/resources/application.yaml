@@ -1,23 +1,59 @@
 spring:
   application:
-    name: Finance
+    name: identity-service
 
-
+# ==================== DATABASE (H2) ====================
   datasource:
-    driver-class-name: oracle.jdbc.OracleDriver
-    url: jdbc:oracle:thin:@localhost:1521:xe
-    username: spring
-    password: spring123
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:file:./db/identity_db;DB_CLOSE_ON_EXIT=FALSE;DB_CLOSE_DELAY=-1;MODE=ORACLE
+    username: sa
+    password:
 
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+
+# ==================== JPA ====================
+  jpa:
+    database: H2
+    show-sql: true
+    hibernate:
+      ddl-auto: create-drop
+
+# ==================== THYMELEAF ====================
   thymeleaf:
-    mode: HTML
+    cache: false
     prefix: classpath:/templates/
     suffix: .html
-    cache: false
+    mode: HTML
     encoding: UTF-8
+    servlet:
+      content-type: text/html
 
-
-  mvc:
-    hiddenmethod:
-      filter:
+# ==================== MANAGEMENT (ACTUATOR) ====================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,httpexchanges
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+      status:
+        http-mapping:
+          down: 503
+  info:
+    env:
+      enabled: true
+  prometheus:
+    metrics:
+      export:
         enabled: true
+
+# ==================== SERVER ====================
+server:
+  port: 8084

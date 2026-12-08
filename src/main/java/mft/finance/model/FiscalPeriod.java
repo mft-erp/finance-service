@@ -16,11 +16,7 @@ import java.util.List;
 @Getter
 @Setter
 @SuperBuilder
-public class FiscalPeriod {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
+public class FiscalPeriod extends  BaseEntity {
     @Column(name = "start_date")
     private LocalDate startDate;
 

@@ -17,10 +17,7 @@ import java.util.List;
 @Getter
 @Setter
 @SuperBuilder
-public class JournalEntry {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class JournalEntry extends BaseEntity{
 
     @Column(name = "entry_number", length = 20, nullable = false)
     private String entryNumber;

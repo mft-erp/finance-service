@@ -19,11 +19,7 @@ import java.time.LocalDate;
 @Getter
 @Setter
 @SuperBuilder
-public class Payment {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
+public class Payment extends BaseEntity {
     @Column(name = "payment_number" , length =  20, nullable = false)
     private String paymentNumber;
 
@@ -51,7 +47,7 @@ public class Payment {
     @Column(name = "counter_party_payment" , length =  20, nullable = false)
     private String counterPartyPayment;
 
-    @Column(name = "payment_number" , length =  20, nullable = false)
+    @Column(name = "person_id" , length =  20, nullable = false)
     private Long personId;
 
     @ManyToOne(fetch = FetchType.LAZY)
