@@ -6,5 +6,4 @@ import org.mapstruct.Mapper;
 
 @Mapper(config = MapStructConfig.class)
 public interface JournalEntryMapper extends BaseMapper<JournalEntry, JournalEntryDto>{
-    JournalEntry toEntity(JournalEntryDto journalEntryDto);
 }

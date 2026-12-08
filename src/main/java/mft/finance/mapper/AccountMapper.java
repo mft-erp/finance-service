@@ -6,5 +6,4 @@ import org.mapstruct.Mapper;
 
 @Mapper(config = MapStructConfig.class)
 public interface AccountMapper extends BaseMapper<Account, AccountDto>{
-    Account toEntity(AccountDto dto);
 }

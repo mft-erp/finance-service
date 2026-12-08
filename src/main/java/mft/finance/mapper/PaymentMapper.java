@@ -7,6 +7,4 @@ import org.mapstruct.Mapper;
 @Mapper(config = MapStructConfig.class)
 public interface PaymentMapper extends BaseMapper<Payment , PaymentDto>{
 
-    Payment toEntity(PaymentDto paymentDto);
-
 }

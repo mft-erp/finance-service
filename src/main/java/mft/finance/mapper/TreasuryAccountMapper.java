@@ -6,6 +6,4 @@ import org.mapstruct.Mapper;
 
 @Mapper(config =  MapStructConfig.class)
 public interface TreasuryAccountMapper extends BaseMapper<TreasuryAccount, TreasuryAccountDto>{
-
-    TreasuryAccount toEntity(TreasuryAccountDto treasuryAccountDto);
 }

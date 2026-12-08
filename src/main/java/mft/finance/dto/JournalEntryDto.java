@@ -2,10 +2,9 @@ package mft.finance.dto;
 
 import lombok.*;
 import lombok.experimental.SuperBuilder;
-import mft.finance.model.JournalStatus;
+import mft.finance.enums.JournalStatus;
 
 import java.time.LocalDate;
-import java.util.List;
 
 @NoArgsConstructor
 @AllArgsConstructor
