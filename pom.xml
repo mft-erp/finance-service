@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>mft</groupId>
-    <artifactId>Finance</artifactId>
+    <artifactId>finance-service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>Finance</name>
-    <description>Finance</description>
+    <name>finance-service</name>
+    <description>finance-service</description>
     <url/>
     <licenses>
         <license/>
