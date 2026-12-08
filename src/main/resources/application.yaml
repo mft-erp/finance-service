@@ -5,7 +5,7 @@ spring:
 # ==================== DATABASE (H2) ====================
   datasource:
     driver-class-name: org.h2.Driver
-    url: jdbc:h2:file:./db/identity_db;DB_CLOSE_ON_EXIT=FALSE;DB_CLOSE_DELAY=-1;MODE=ORACLE
+    url: jdbc:h2:file:./db/finance_db;DB_CLOSE_DELAY=-1;MODE=ORACLE;AUTO_SERVER=TRUE
     username: sa
     password:
 
