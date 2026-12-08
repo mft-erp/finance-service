@@ -11,7 +11,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Entity
-@Table(name = "journalEntry")
+@Table(name = "journal_entries")
 @NoArgsConstructor
 @Getter
 @Setter

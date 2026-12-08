@@ -15,7 +15,7 @@ import java.util.List;
 @Getter
 @Setter
 @SuperBuilder
-public class Account extends  BaseEntity {
+public class Account extends BaseEntity {
 
     @Column(name = "code", length = 50, nullable = false)
     private String code;
@@ -24,9 +24,10 @@ public class Account extends  BaseEntity {
     private String name;
 
     @Enumerated(EnumType.STRING)
-    private AccountType type;
+    @Column(name="account_type")
+    private AccountType accountType;
 
-    @Column(name = "active")
+    @Column(name = "is_active")
     private Boolean active;
 
     @OneToOne(mappedBy = "ledgerAccount")
@@ -37,7 +38,7 @@ public class Account extends  BaseEntity {
     private Account parent;
 
     @OneToMany(mappedBy = "parent")
-    private List<Account> children;
+    private List<Account> childrens;
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "account")
     private List<JournalEntryLine> journalEntryLines;
