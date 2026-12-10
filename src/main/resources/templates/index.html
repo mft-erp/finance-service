@@ -1,12 +1,378 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Main Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Dashboard</title>
+    <!-- وارد کردن فونت مدرن و آیکون‌ها -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-bg: #f4f7fe;
+            --sidebar-bg: #1e293b;
+            --sidebar-text: #94a3b8;
+            --sidebar-hover: #334155;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --blue: #3b82f6;
+            --green: #10b981;
+            --purple: #8b5cf6;
+            --orange: #f59e0b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /*/ --- Sidebar Styles --- /*/
+        .sidebar {
+            width: 260px;
+            background-color: var(--sidebar-bg);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .sidebar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 20px;
+            color: var(--white);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-brand i {
+            color: var(--blue);
+            margin-right: 10px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            margin: 5px 15px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .nav-link i {
+            margin-right: 15px;
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--sidebar-hover);
+            color: var(--white);
+        }
+
+        .nav-link.active {
+            background-color: var(--blue);
+            color: var(--white);
+        }
+
+        /*/ --- Main Content Styles --- /*/
+        .main-content {
+            flex-grow: 1;
+            margin-left: 260px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .header .date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: var(--white);
+            padding: 8px 16px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        /*/ --- Cards Grid --- *!*/
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background-color: var(--white);
+            border-radius: 16p
+
+            x;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-info h3 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .stat-info p {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .icon-blue { background: rgba(59, 130, 246, 0.1); color: var(--blue); }
+        .icon-green { background: rgba(16, 185, 129, 0.1); color: var(--green); }
+        .icon-purple { background: rgba(139, 92, 246, 0.1); color: var(--purple); }
+        .icon-orange { background: rgba(245, 158, 11, 0.1); color: var(--orange); }
+
+        /*!* --- Quick Actions Section --- /*/
+        .quick-actions {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .quick-actions h2 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #2563eb;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-outline:hover {
+            background-color: #f8fafc;
+        }
+
+        / --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+            }
+            .sidebar-brand span, .nav-link span {
+                display: none;
+            }
+            .sidebar-brand i, .nav-link i {
+                margin-right: 0;
+            }
+            .main-content {
+                margin-left: 70px;
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
 <body>
-<h1>Main Dashboard</h1>
-<h2>Welcome</h2>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <i class="fa-solid fa-chart-pie"></i> <span>FinDash</span>
+    </div>
+    <ul class="nav-menu">
+        <li class="nav-item">
+            <a th:href="@{/}" class="nav-link active">
+                <i class="fa-solid fa-house"></i> <span>Dashboard</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a th:href="@{/payments}" class="nav-link">
+                <i class="fa-solid fa-money-bill-transfer"></i> <span>Payments</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a th:href="@{/treasury-accounts}" class="nav-link">
+                <i class="fa-solid fa-building-columns"></i> <span>Treasury Accounts</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a th:href="@{/fiscal-periods}" class="nav-link">
+                <i class
+
+                           ="fa-regular fa-calendar-days"></i> <span>Fiscal Periods</span>
+            </a>
+        </li>
+    </ul>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Dashboard Overview</h1>
+        <div class="date">
+            <i class="fa-regular fa-calendar"></i>
+            <span th:text="${#dates.format(#dates.createNow(), 'dd MMMM yyyy')}">Date</span>
+        </div>
+    </header>
+
+    <!-- Stats Grid -->
+    <div class="dashboard-grid">
+
+        <!-- Card 1: Payments -->
+        <a th:href="@{/payments}" class="stat-card">
+            <div class="stat-info">
+                <h3>Total Payments</h3>
+                <p th:text="${totalPayments != null ? totalPayments : '0'}">0</p>
+            </div>
+            <div class="stat-icon icon-blue">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+            </div>
+        </a>
+
+        <!-- Card 2: Treasury Accounts -->
+        <a th:href="@{/treasury-accounts}" class="stat-card">
+            <div class="stat-info">
+                <h3>Treasury Accounts</h3>
+                <p th:text="${totalAccounts != null ? totalAccounts : '0'}">0</p>
+            </div>
+            <div class="stat-icon icon-green">
+                <i class="fa-solid fa-building-columns"></i>
+            </div>
+        </a>
+
+        <!-- Card 3: Fiscal Periods (Static/Placeholder) -->
+        <a th:href="@{/fiscal-periods}" class="stat-card">
+            <div class="stat-info">
+                <h3>Active Fiscal Periods</h3>
+                <p>1</p> <!-- این مقدار را می‌توانید در کنترلر داینامیک کنید -->
+            </div>
+            <div class="stat-icon icon-purple">
+                <i class="fa-regular fa-calendar-days"></i>
+            </div>
+        </a>
+
+        <!-- Card 4: Journal Entries (Static/Placeholder) -->
+        <a th:href="@{#}" class="stat-card">
+            <div class="stat-info">
+                <h3>Journal Entries</h3>
+                <p>124</p> <!-- این مقدار را می‌توانید در کنترلر داینامیک کنید -->
+            </div>
+            <div class="stat-icon icon-orange">
+                <i class="fa-solid fa-book"></i>
+            </div>
+        </a>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="action-buttons">
+            <a th:href="@{/payments/new}" class="btn btn-primary">
+                <i class="fa-solid fa-plus"></i> Create New Payment
+            </a>
+            <a th:href="@{/treasury-accounts/new}" class="btn btn-outline">
+                <i class="fa-solid fa-plus"></i> Add Treasury Account
+            </a>
+            <a th:href="@{/fiscal-periods/new}" class="btn btn-outline">
+                <i class="fa-solid fa-plus"></i> Create Fiscal Period
+            </a>
+        </div>
+    </div>
+
+</main>
 
 </body>
 </html>

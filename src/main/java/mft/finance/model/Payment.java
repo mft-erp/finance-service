@@ -12,6 +12,7 @@ import mft.finance.enums.TreasuryAccountType;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.UUID;
 
 @Entity
 @Table(name = "payments")
@@ -48,7 +49,7 @@ public class Payment extends BaseEntity {
     private String counterPartyPayment;
 
     @Column(name = "person_id" , length =  20, nullable = false)
-    private Long personId;
+    private UUID personId;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "treasury_account_id" , nullable = false)

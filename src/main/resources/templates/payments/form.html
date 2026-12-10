@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${paymentId != null ? 'Edit Payment - FinDash' : 'Create Payment - FinDash'}"></title>
+
+    <!-- فونت و آیکون‌ها -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-bg: #f4f7fe;
+            --sidebar-bg: #1e293b;
+            --sidebar-text: #94a3b8;
+            --sidebar-hover: #334155;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --blue: #3b82f6;
+            --blue-hover: #2563eb;
+            --green: #10b981;
+            --red: #ef4444;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /*/ --- Sidebar (کپی شده از داشبورد) --- /*/
+        .sidebar {
+            width: 260px;
+            background-color: var(--sidebar-bg);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .sidebar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 20px;
+            color: var(--white);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-brand i { color: var(--blue); margin-right: 10px; }
+
+        .nav-menu { list-style: none; flex-grow: 1; }
+        .nav-item { margin: 5px 15px; }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .nav-link i { margin-right: 15px; font-size: 1.1rem; width: 20px; text-align: center; }
+        .nav-link:hover, .nav-link.active { background-color: var(--sidebar-hover); color: var(--white); }
+        .nav-link.active { background-color: var(--blue); color: var(--white); }
+
+        /*/ --- Main Content --- /*/
+        .main-content {
+            flex-grow: 1;
+            margin-left: 260px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center; / وسط چین کردن فرم /
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header-container h1 { font-size: 1.8rem; font-weight: 600; }
+
+        .btn-back {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .btn-back:hover { color: var(--text-main); }
+
+        /*/ --- Form Card --- /*/
+        .form-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 900px;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        /*/ --- Form Grid --- *!*/
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /*!* فیلدهایی که باید تمام عرض را بگیرند /*/
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .form-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .form-label span { color: var(--red); }
+
+        .form-control {
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            background-color: #f8fafc;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--blue);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .form-control.is-invalid {
+            border-color: var(--red);
+            background-color: #fef2f2;
+        }
+
+        .error-text {
+            color: var(--red);
+            font-size: 0.8rem;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /*/ --- Buttons --- /*/
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-cancel {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+        .btn-cancel:hover { background-color: #f1f5f9; color: var(--text-main); }
+
+        .btn-save {
+            background-color: var(--blue);
+            color: var(--white);
+        }
+        .btn-save:hover { background-color: var(--blue-hover); }
+
+        /*/ ریسپانسیو *!*/
+        @media (max-width: 768px) {
+            .sidebar { width: 70px; }
+            .sidebar-brand span, .nav-link span { display: none; }
+            .sidebar-brand i, .nav-link i { margin-right: 0; }
+            .main-content { margin-left: 70px; padding: 20px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .form-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+<div>
+    <h1 th:text="${pageTitle}"></h1>
+    <p>Insert Payment Information</p>
+</div>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <i class="fa-solid fa-chart-pie"></i> <span>FinDash</span>
+    </div>
+    <ul class="nav-menu">
+        <li class="nav-item">
+            <a th:href="@{/}" class="nav-link">
+                <i class="fa-solid fa-house"></i> <span>Dashboard</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a th:href="@{/payments}" class="nav-link active">
+                <i class="fa-solid fa-money-bill-transfer"></i> <span>Payments</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a th:href="@{/treasury-accounts}" class="nav-link">
+                <i class="fa-solid fa-building-columns"></i> <span>Treasury Accounts</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a th:href="@{/fiscal-periods}" class="nav-link">
+                <i class="fa-regular fa-calendar-days"></i> <span>Fiscal Periods</span>
+
+            </a>
+        </li>
+    </ul>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+
+    <div class="header-container">
+        <h1 th:text="${isEdit ? 'Edit Payment' : 'Create New Payment'}"></h1>
+        <a th:href="@{/payments}" class="btn-back">
+            <i class="fa-solid fa-arrow-left"></i> Back to List
+        </a>
+    </div>
+
+    <div class="form-card">
+        <form th:action="${isEdit} ? @{/payments/{id}(id=${paymentId})}: @{/payments}"
+              th:object="${payment}"
+              method="post">
+            <input th:if="${isEdit}" type="hidden" name="_method" value="PUT">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Payment Number <span>*</span></label>
+                    <label>
+                        <input type="text" th:field="*{paymentNumber}"
+                               class="form-control"
+                               th:classappend="${#fields.hasErrors('paymentNumber')} ? 'is-invalid'"
+                               placeholder="e.g. PAY-1001"/>
+                    </label>
+                    <div th:if="${#fields.hasErrors('paymentNumber')}" class="error-text">
+                        <i class="fa-solid fa-circle-exclamation"></i> <span th:errors="*{paymentNumber}"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Amount <span>*</span></label>
+                    <label>
+                        <input type="number" step="0.01" th:field="*{amount}"
+                               class="form-control"
+                               th:classappend="${#fields.hasErrors('amount')} ? 'is-invalid'"
+                               placeholder="0.00"/>
+                    </label>
+                    <div th:if="${#fields.hasErrors('amount')}" class="error-text">
+                        <i class="fa-solid fa-circle-exclamation"></i> <span th:errors="*{amount}"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Payment Date <span>*</span></label>
+                    <label>
+                        <input type="date" th:field="*{paymentDate}"
+                               class="form-control"
+                               th:classappend="${#fields.hasErrors('paymentDate')} ? 'is-invalid'"/>
+                    </label>
+                    <div th:if="${#fields.hasErrors('paymentDate')}" class="error-text">
+                        <i class="fa-solid fa-circle-exclamation"></i> <span th:errors="*{paymentDate}"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Treasury Account</label>
+                    <label>
+                        <select th:field="*{treasuryAccountId}" class="form-control">
+                            <option value="">-- Select Account --</option>
+                            <option th:each="treasury : ${treasuryAccounts}" th:value="${treasury}"
+                                    th:text="${treasury.name()}"></option>
+                        </select>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Type <span>*</span></label>
+                    <label>
+                        <select th:field="*{type}" class="form-control"
+                                th:classappend="${#fields.hasErrors('type')} ? 'is-invalid'">
+                            <option value="">-- Select Type --</option>
+                            <option th:each="type : ${paymentType}"
+                                    th:value="${type}"
+                                    th:text="${type}"></option>
+                        </select>
+                    </label>
+                    <div th:if="${#fields.hasErrors('type')}" class="error-text">
+                        <i class="fa-solid fa-circle-exclamation"></i> <span th:errors="*{type}"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Method <span>*</span></label>
+                    <label>
+                        <select th:field="*{method}" class="form-control"
+                                th:classappend="${#fields.hasErrors('method')} ? 'is-invalid'">
+                            <option value="">-- Select Method --</option>
+                            <option th:each="method : ${paymentMethod}"
+                                    th:value="${method}"
+                                    th:text="${method}"></option>
+                        </select>
+                    </label>
+                    <div th:if="${#fields.hasErrors('method')}" class="error-text">
+                        <i class="fa-solid fa-circle-exclamation"></i> <span th:errors="*{method}"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <label>
+                        <select th:field="*{status}" class="form-control">
+                            <option value="">-- Select Status --</option>
+                            <option th:each="status : ${paymentStatus}"
+                                    th:value="${status}"
+                                    th:text="${status}"></option>
+                        </select>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Counterparty Name</label>
+                    <label>
+                        <input type="text" th:field="*{counterPartyPayment}"
+                               class="form-control"
+                               placeholder="Name of person or company"/>
+                    </label>
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label">Description</label>
+                    <label>
+                   <textarea th:field="*{description}"
+                        class="form-control"
+                         placeholder="Additional details..."></textarea>
+                    </label>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <a th:href="@{/payments}" class="btn btn-cancel">Cancel</a>
+                <button type="submit" class="btn btn-save">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <span th:text="${paymentId != null ? 'Update Payment' : 'Save Payment'}"></span>
+                </button>
+            </div>
+
+        </form>
+    </div>
+</main>
+
+</body>
+</html>

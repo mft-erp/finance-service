@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @Transactional
@@ -23,9 +24,9 @@ public class PaymentService {
     }
 
     @Transactional(readOnly = true)
-    public Payment findById(Long id) {
+    public Payment findById(UUID id) {
         return paymentRepository.findById(id).orElseThrow
-                        (() -> new PaymentNotFoundException(id));
+                        (() -> new PaymentNotFoundException(String.valueOf(id)));
     }
 
     public Payment create(Payment payment) {
@@ -33,13 +34,13 @@ public class PaymentService {
         return payment;
     }
 
-    public  Payment update(Long id,Payment payment) {
+    public  Payment update(UUID id,Payment payment) {
         findById(id);
         paymentRepository.save(payment);
         return  payment;
     }
 
-    public Payment deleteById(Long id){
+    public Payment deleteById(UUID id){
         Payment payment = findById(id);
         paymentRepository.delete(payment);
         return  payment;
