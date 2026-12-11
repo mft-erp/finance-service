@@ -328,10 +328,11 @@
                 <div class="form-group">
                     <label class="form-label">Treasury Account</label>
                     <label>
-                        <select th:field="*{treasuryAccountId}" class="form-control">
+                        <select th:field="*{treasuryAccount}" class="form-control">
                             <option value="">-- Select Account --</option>
-                            <option th:each="treasury : ${treasuryAccounts}" th:value="${treasury}"
-                                    th:text="${treasury.name()}"></option>
+                            <option th:each="treasury : ${treasuryAccounts}"
+                                    th:value="${treasury.id}"
+                                    th:text="${treasury.accountNumber()}"></option>
                         </select>
                     </label>
                 </div>

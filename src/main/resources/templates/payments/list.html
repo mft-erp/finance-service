@@ -27,7 +27,7 @@
             --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
         }
 
-        {
+       * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -268,9 +268,7 @@
             </a>
         </li>
         <li class="nav-item">
-            <a th:href="@{/paym
-
-ents}" class="nav-link active">
+            <a th:href="@{/payments}" class="nav-link active">
                 <i class="fa-solid fa-money-bill-transfer"></i> <span>Payments</span>
             </a>
         </li>
@@ -333,7 +331,7 @@ ents}" class="nav-link active">
                     <td class="fw-bold" th:text="${payment.amount} + ' $'"></td>
 
                     <!-- حساب خزانه -->
-                    <td th:text="${payment.treasuryAccount != null ? payment.treasuryAccount.name : 'N/A'}"></td>
+                    <td th:text="${payment.treasuryAccount != null ? payment.treasuryAccount.accountNumber : 'N/A'}"></td>
 
                     <!-- نوع و روش -->
                     <td>
@@ -352,7 +350,7 @@ ents}" class="nav-link active">
                     <td>
                         <div class="action-buttons" style="justify-content: center;">
                             <!-- ویرایش -->
-                            <a th:href="@{/payments/edit/{id}(id=${payment.id})}" class="btn-icon btn-edit" title="Edit">
+                            <a th:href="@{/payments/{id}/edit(id=${payment.id})}" class="btn-icon btn-edit" title="Edit">
                                 <i class="fa-solid fa-pen"></i>
                             </a>
 

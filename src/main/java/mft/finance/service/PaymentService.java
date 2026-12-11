@@ -1,5 +1,7 @@
 package mft.finance.service;
 
+import jakarta.validation.Valid;
+import mft.finance.dto.PaymentDto;
 import mft.finance.exception.PaymentNotFoundException;
 import mft.finance.model.Payment;
 import mft.finance.repository.PaymentRepository;
@@ -34,7 +36,7 @@ public class PaymentService {
         return payment;
     }
 
-    public  Payment update(UUID id,Payment payment) {
+    public  Payment update(UUID id, @Valid Payment payment) {
         findById(id);
         paymentRepository.save(payment);
         return  payment;
