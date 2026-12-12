@@ -5,7 +5,6 @@ import mft.finance.dto.PaymentDto;
 import mft.finance.enums.PaymentMethod;
 import mft.finance.enums.PaymentStatus;
 import mft.finance.enums.PaymentType;
-import mft.finance.enums.TreasuryAccountType;
 import mft.finance.model.Payment;
 import mft.finance.model.TreasuryAccount;
 import mft.finance.service.PaymentService;
@@ -31,52 +30,62 @@ public class PaymentController {
     }
 
     @ModelAttribute("paymentMethod")
-    public PaymentMethod[] getMethod(){return PaymentMethod.values();};
+    public PaymentMethod[] getMethod() {
+        return PaymentMethod.values();
+    }
+
 
     @ModelAttribute("paymentStatus")
-    public PaymentStatus[] getStatus(){return PaymentStatus.values();};
+    public PaymentStatus[] getStatus() {
+        return PaymentStatus.values();
+    }
 
     @ModelAttribute("paymentType")
-    public PaymentType[] getType(){return PaymentType.values();};
+    public PaymentType[] getType() {
+        return PaymentType.values();
+    }
+
 
     @ModelAttribute("treasuryAccounts")
-    public List<TreasuryAccount> getTreasuryAccounts(){return treasuryAccountService.findAll();}
+    public List<TreasuryAccount> getTreasuryAccounts() {
+        return treasuryAccountService.findAll();
+    }
 
     @GetMapping
-    public String payment(Model model){
+    public String payment(Model model) {
         model.addAttribute("payments", paymentService.findAll());
-        return  "payments/list";
+        return "payments/list";
     }
 
     @GetMapping("/new")
-    public  String showCreateForm(Model model){
-        model.addAttribute("payment",new PaymentDto());
-        prepareForm(model,null);
-        return  "payments/form";
+    public String showCreateForm(Model model) {
+        model.addAttribute("payment", new PaymentDto());
+        prepareForm(model, null);
+        return "payments/form";
     }
 
     @PostMapping
     public String createPayment(
             @Valid @ModelAttribute("payment") PaymentDto paymentDto,
-            Model model ,
+            Model model,
             BindingResult bindingResult,
-            RedirectAttributes redirectAttributes){
-        if (bindingResult.hasErrors()){
-            prepareForm(model,null);
-            return  "payments/form";
+            RedirectAttributes redirectAttributes) {
+        if (bindingResult.hasErrors()) {
+            prepareForm(model, null);
+            return "payments/form";
         }
-        Payment payment =  ToEntity(paymentDto);
+        Payment payment = ToEntity(paymentDto);
         paymentService.create(payment);
         redirectAttributes.addFlashAttribute("successMessage", "Payment created successfully");
-        return   "redirect:/payments";
+        return "redirect:/payments";
     }
 
     @GetMapping("/{id}/edit")
-    public String showEditForm(@PathVariable UUID id, Model model){
+    public String showEditForm(@PathVariable UUID id, Model model) {
         Payment payment = paymentService.findById(id);
-        model.addAttribute("payment",payment);
-        prepareForm(model,id);
-        return   "payments/form";
+        model.addAttribute("payment", payment);
+        prepareForm(model, id);
+        return "payments/form";
     }
 
     @PutMapping("/{id}")
@@ -84,66 +93,66 @@ public class PaymentController {
                               @Valid @ModelAttribute("payment") Payment payment,
                               Model model,
                               BindingResult bindingResult,
-                              RedirectAttributes redirectAttributes){
-        if (bindingResult.hasErrors()){
-            prepareForm(model,id);
-            return   "payments/form";
+                              RedirectAttributes redirectAttributes) {
+        if (bindingResult.hasErrors()) {
+            prepareForm(model, id);
+            return "payments/form";
         }
         paymentService.update(id, payment);
         redirectAttributes.addFlashAttribute("successMessage", "Payment updated successfully");
-        return    "redirect:/payments";
+        return "redirect:/payments";
     }
 
     @GetMapping("/{id}/delete")
-    public String deletePayment(@PathVariable UUID id,Model model){
-        model.addAttribute("payment",paymentService.findById(id));
-        return  "payments/delete";
+    public String deletePayment(@PathVariable UUID id, Model model) {
+        model.addAttribute("payment", paymentService.findById(id));
+        return "payments/delete";
     }
 
     @DeleteMapping("/{id}")
-    public String deletePayment(@PathVariable UUID id,RedirectAttributes redirectAttributes){
+    public String deletePayment(@PathVariable UUID id, RedirectAttributes redirectAttributes) {
         paymentService.deleteById(id);
         redirectAttributes.addFlashAttribute("successMessage", "Payment deleted successfully");
-        return    "redirect:/payments";
+        return "redirect:/payments";
     }
 
-    public void prepareForm(Model model,UUID id){
-        model.addAttribute("isEdit",id!=null);
-        model.addAttribute("paymentId",id);
-        model.addAttribute("pageTitle", (id==null) ? "Create" : "Edit");
+    public void prepareForm(Model model, UUID id) {
+        model.addAttribute("isEdit", id != null);
+        model.addAttribute("paymentId", id);
+        model.addAttribute("pageTitle", (id == null) ? "Create" : "Edit");
     }
 
     private Payment ToEntity(PaymentDto dto) {
-       return Payment.builder()
-               .paymentNumber(dto.getPaymentNumber())
-               .type(dto.getType())
-               .treasuryAccountType(dto.getTreasuryAccountType())
-               .method(dto.getMethod())
-               .status(dto.getStatus())
-               .amount(dto.getAmount())
-               .paymentDate(dto.getPaymentDate())
-               .description(dto.getDescription())
-               .counterPartyPayment(dto.getCounterPartyPayment())
-               .personId(dto.getPersonId())
-               .treasuryAccount(dto.getTreasuryAccount())
-               .journalEntry(dto.getJournalEntry())
-               .build();
+        return Payment.builder()
+                .paymentNumber(dto.getPaymentNumber())
+                .type(dto.getType())
+                .treasuryAccountType(dto.getTreasuryAccountType())
+                .method(dto.getMethod())
+                .status(dto.getStatus())
+                .amount(dto.getAmount())
+                .paymentDate(dto.getPaymentDate())
+                .description(dto.getDescription())
+                .counterPartyPayment(dto.getCounterPartyPayment())
+                .personId(dto.getPersonId())
+                .treasuryAccount(dto.getTreasuryAccount())
+                .journalEntry(dto.getJournalEntry())
+                .build();
     }
 
     private PaymentDto ToDto(Payment entity) {
-       return PaymentDto.builder()
-               .paymentNumber(entity.getPaymentNumber())
-               .type(entity.getType())
-               .treasuryAccountType(entity.getTreasuryAccountType())
-               .method(entity.getMethod())
-               .status(entity.getStatus())
-               .amount(entity.getAmount())
-               .paymentDate(entity.getPaymentDate())
-               .description(entity.getDescription())
-               .counterPartyPayment(entity.getCounterPartyPayment())
-               .personId(entity.getPersonId())
-               .treasuryAccount(entity.getTreasuryAccount())
-               .journalEntry(entity.getJournalEntry())
-               .build();
+        return PaymentDto.builder()
+                .paymentNumber(entity.getPaymentNumber())
+                .type(entity.getType())
+                .treasuryAccountType(entity.getTreasuryAccountType())
+                .method(entity.getMethod())
+                .status(entity.getStatus())
+                .amount(entity.getAmount())
+                .paymentDate(entity.getPaymentDate())
+                .description(entity.getDescription())
+                .counterPartyPayment(entity.getCounterPartyPayment())
+                .personId(entity.getPersonId())
+                .treasuryAccount(entity.getTreasuryAccount())
+                .journalEntry(entity.getJournalEntry())
+                .build();
     }
 }
