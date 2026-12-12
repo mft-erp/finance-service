@@ -17,26 +17,28 @@ public class FiscalPeriodService {
         this.fiscalPeriodRepository = fiscalPeriodRepository;
     }
 
-    public List<FiscalPeriod> findAll(){
-        return  fiscalPeriodRepository.findAll();
+    @Transactional(readOnly = true)
+    public List<FiscalPeriod> findAll() {
+        return fiscalPeriodRepository.findAll();
     }
 
-    public FiscalPeriod findById(UUID id){
+    @Transactional(readOnly = true)
+    public FiscalPeriod findById(UUID id) {
         return fiscalPeriodRepository.findById(id).orElseThrow(() -> new RuntimeException("FiscalPeriod Not Found"));
     }
 
-    public FiscalPeriod create(FiscalPeriod fiscalPeriod){
+    public FiscalPeriod create(FiscalPeriod fiscalPeriod) {
         fiscalPeriodRepository.save(fiscalPeriod);
-        return  fiscalPeriod;
+        return fiscalPeriod;
     }
 
-    public  FiscalPeriod update(UUID id,FiscalPeriod fiscalPeriod){
+    public FiscalPeriod update(UUID id, FiscalPeriod fiscalPeriod) {
         findById(id);
         fiscalPeriodRepository.save(fiscalPeriod);
-        return   fiscalPeriod;
+        return fiscalPeriod;
     }
 
-    public  void deleteById(UUID id){
+    public void deleteById(UUID id) {
         findById(id);
         fiscalPeriodRepository.deleteById(id);
     }

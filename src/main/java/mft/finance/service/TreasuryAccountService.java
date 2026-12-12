@@ -43,8 +43,4 @@ public class TreasuryAccountService {
         findById(id);
         treasuryAccountRepository.deleteById(id);
     }
-
-    public TreasuryAccount findById(Long treasuryAccountId) {
-        return null;
-    }
 }

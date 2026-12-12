@@ -8,5 +8,4 @@ import java.util.UUID;
 
 @Repository
 public interface FiscalPeriodRepository extends JpaRepository<FiscalPeriod, UUID> {
-//     Optional<Object> findById(UUID id);
 }
