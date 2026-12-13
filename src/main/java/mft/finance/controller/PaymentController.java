@@ -5,6 +5,7 @@ import mft.finance.dto.PaymentDto;
 import mft.finance.enums.PaymentMethod;
 import mft.finance.enums.PaymentStatus;
 import mft.finance.enums.PaymentType;
+import mft.finance.enums.TreasuryAccountType;
 import mft.finance.model.Payment;
 import mft.finance.model.TreasuryAccount;
 import mft.finance.service.PaymentService;
@@ -45,8 +46,11 @@ public class PaymentController {
         return PaymentType.values();
     }
 
-
     @ModelAttribute("treasuryAccounts")
+    public TreasuryAccountType[] getAccounts() {return TreasuryAccountType.values();}
+
+
+    @ModelAttribute("treasuryAccountsId")
     public List<TreasuryAccount> getTreasuryAccounts() {
         return treasuryAccountService.findAll();
     }
