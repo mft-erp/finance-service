@@ -46,11 +46,11 @@ public class PaymentController {
         return PaymentType.values();
     }
 
+//    @ModelAttribute("treasuryAccounts")
+//    public TreasuryAccountType[] getAccounts() {return TreasuryAccountType.values();}
+
+
     @ModelAttribute("treasuryAccounts")
-    public TreasuryAccountType[] getAccounts() {return TreasuryAccountType.values();}
-
-
-    @ModelAttribute("treasuryAccountsId")
     public List<TreasuryAccount> getTreasuryAccounts() {
         return treasuryAccountService.findAll();
     }
