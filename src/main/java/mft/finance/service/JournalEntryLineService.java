@@ -1,7 +1,12 @@
 package mft.finance.service;
 
+import mft.finance.model.FiscalPeriod;
 import mft.finance.model.JournalEntryLine;
 import mft.finance.repository.JournalEntryLineRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,6 +28,15 @@ public class JournalEntryLineService {
     }
 
     @Transactional(readOnly = true)
+    public Page<JournalEntryLine> findAll(int page, int size, String sortField) {
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by(sortField));
+        return journalEntryLineRepository.findAll(pageable);
+    }
+
+    @Transactional(readOnly = true)
     public JournalEntryLine findById(UUID id) {
         return journalEntryLineRepository.findById(id)
                 .orElseThrow(() ->
@@ -38,6 +52,11 @@ public class JournalEntryLineService {
         findById(id);
         journalEntryLineRepository.save(journalEntryLine);
         return journalEntryLine;
+    }
+
+    public JournalEntryLine patch(UUID id, JournalEntryLine journalEntryLine) {
+        findById(id);
+        return journalEntryLineRepository.save(journalEntryLine);
     }
 
     public void deleteById(UUID id) {

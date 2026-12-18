@@ -2,6 +2,10 @@ package mft.finance.service;
 
 import mft.finance.model.Account;
 import mft.finance.repository.AccountRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,6 +27,15 @@ public class AccountService {
     }
 
     @Transactional(readOnly = true)
+    public Page<Account> findAll(int page, int size, String sortField) {
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by(sortField));
+        return accountRepository.findAll(pageable);
+    }
+
+    @Transactional(readOnly = true)
     public Account findById(UUID id) {
         return accountRepository.findById(id)
                 .orElseThrow(() ->
@@ -35,6 +48,12 @@ public class AccountService {
     }
 
     public Account update(UUID id, Account account) {
+        findById(id);
+        accountRepository.save(account);
+        return account;
+    }
+
+    public Account patch(UUID id, Account account) {
         findById(id);
         accountRepository.save(account);
         return account;
