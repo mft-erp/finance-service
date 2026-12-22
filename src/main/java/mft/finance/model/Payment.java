@@ -21,22 +21,26 @@ import java.util.UUID;
 @Setter
 @SuperBuilder
 public class Payment extends BaseEntity {
-    @Column(name = "payment_number" , length =  20, nullable = false)
+    @Column(name = "payment_number" , length =  20 , nullable = false)
     private String paymentNumber;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "payment_type" , nullable = false)
     private PaymentType type;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "treasury_account_type" , nullable = false)
     private TreasuryAccountType treasuryAccountType;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "paymnet_method" , nullable = false)
     private PaymentMethod method;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "payment_status" , nullable = false)
     private PaymentStatus status;
 
-    @Column(name = "amount" , length =  20, nullable = false)
+    @Column(name = "amount" , precision = 20 ,scale = 2, nullable = false)
     private BigDecimal amount;
 
     @Column(name = "payment_date" , length =  20, nullable = false)
@@ -56,5 +60,6 @@ public class Payment extends BaseEntity {
     private TreasuryAccount treasuryAccount;
 
     @OneToOne(fetch = FetchType.LAZY)
-    private JournalEntry journalEntry;
+    @JoinColumn(name = "journal_entries_id")
+    private JournalEntry journalEntries;
 }

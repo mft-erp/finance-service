@@ -16,14 +16,18 @@ import java.util.List;
 @Setter
 @SuperBuilder
 public class FiscalPeriod extends  BaseEntity {
-    @Column(name = "start_date")
+
+    @Column(name = "fiscal_name" , length =  50, nullable = false)
+    private String fiscalName;
+
+    @Column(name = "start_date" , nullable = false)
     private LocalDate startDate;
 
-    @Column(name = "end_date")
+    @Column(name = "end_date" , nullable = false)
     private LocalDate endDate;
 
-    @Column(name = "close")
-    private Boolean close;
+    @Column(name = "is_close" , nullable = false)
+    private boolean close;
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "fiscalPeriod")
     private List<JournalEntry> journalEntry;

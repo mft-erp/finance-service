@@ -23,13 +23,13 @@ public class TreasuryAccount extends BaseEntity{
     @Column(name = "account_number", length = 20, nullable = false)
     private String accountNumber;
 
-    @Column(name = "active")
-    private Boolean active;
+    @Column(name = "is_active")
+    private boolean active;
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "treasuryAccount")
     private List<Payment> payments;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "ledger_account_id", nullable = false, unique = true)
+    @JoinColumn(name = "ledger_account_id", nullable = false)
     private Account ledgerAccount;
 }

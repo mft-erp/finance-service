@@ -45,7 +45,7 @@ public class JournalEntry extends BaseEntity{
     @JoinColumn(name = "fiscal_period", nullable = false)
     private FiscalPeriod fiscalPeriod;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne(fetch = FetchType.LAZY , mappedBy = "journalEntries")
     private Payment payment;
 
     @OneToOne(fetch = FetchType.LAZY)
@@ -56,7 +56,7 @@ public class JournalEntry extends BaseEntity{
     @JoinColumn(name = "reversed_by", unique = true)
     private JournalEntry reversedBy;
 
-    @OneToMany(mappedBy = "journalEntry", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "journalEntry",  fetch = FetchType.LAZY)
     private List<JournalEntryLine> journalEntryLines;
 
     //این متد کمکی سطر را به سند اضافه میکند و هر دو طرف رابطه را پر میکند

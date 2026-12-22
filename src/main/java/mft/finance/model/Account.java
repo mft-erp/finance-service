@@ -20,7 +20,7 @@ public class Account extends BaseEntity {
     @Column(name = "code", length = 50, nullable = false)
     private String code;
 
-    @Column(name = "name", length = 10, nullable = false)
+    @Column(name = "name", length = 100, nullable = false)
     private String name;
 
     @Enumerated(EnumType.STRING)
@@ -28,7 +28,7 @@ public class Account extends BaseEntity {
     private AccountType accountType;
 
     @Column(name = "is_active")
-    private Boolean active;
+    private boolean active;
 
     @OneToOne(mappedBy = "ledgerAccount")
     private TreasuryAccount treasuryAccount;
@@ -38,7 +38,7 @@ public class Account extends BaseEntity {
     private Account parent;
 
     @OneToMany(mappedBy = "parent")
-    private List<Account> childrens;
+    private List<Account> children;
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "account")
     private List<JournalEntryLine> journalEntryLines;

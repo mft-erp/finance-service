@@ -17,7 +17,7 @@ import java.math.BigDecimal;
 @SuperBuilder
 public class JournalEntryLine extends BaseEntity{
 
-    @Column(name = "amount", length = 100, nullable = false)
+    @Column(name = "amount", precision = 20, scale = 2 , nullable = false)
     private BigDecimal amount;
 
     @Enumerated(EnumType.STRING)
