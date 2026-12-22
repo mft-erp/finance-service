@@ -47,6 +47,7 @@ public class PaymentDto {
     private String description;
 
     private TreasuryAccount treasuryAccount;
+
     private JournalEntry journalEntry;
 
 }
