@@ -1,4 +1,4 @@
-package mft.finance.dto;
+package mft.finance.dto.request;
 
 import lombok.*;
 import lombok.experimental.SuperBuilder;
@@ -13,10 +13,7 @@ import mft.finance.enums.TreasuryAccountType;
 public class TreasuryAccountDto {
 
     private TreasuryAccountType type;
-
     private String accountNumber;
-
     private Boolean active;
-
     private Long paymentsId;
 }

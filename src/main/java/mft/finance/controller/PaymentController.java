@@ -1,11 +1,10 @@
 package mft.finance.controller;
 
 import jakarta.validation.Valid;
-import mft.finance.dto.PaymentDto;
+import mft.finance.dto.request.PaymentDto;
 import mft.finance.enums.PaymentMethod;
 import mft.finance.enums.PaymentStatus;
 import mft.finance.enums.PaymentType;
-import mft.finance.enums.TreasuryAccountType;
 import mft.finance.model.Payment;
 import mft.finance.model.TreasuryAccount;
 import mft.finance.service.PaymentService;

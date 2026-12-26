@@ -1,10 +1,9 @@
-package mft.finance.dto;
+package mft.finance.dto.request;
+
 import lombok.*;
 import lombok.experimental.SuperBuilder;
-import mft.finance.model.JournalEntry;
 
 import java.time.LocalDate;
-import java.util.List;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -15,10 +14,7 @@ import java.util.List;
 public class FiscalPeriodDto {
 
     private LocalDate startDate;
-
     private LocalDate endDate;
-
     private Boolean close;
-
     private Long journalEntry;
 }

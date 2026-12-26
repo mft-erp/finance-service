@@ -1,4 +1,4 @@
-package mft.finance.dto;
+package mft.finance.dto.request;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -22,32 +22,21 @@ import java.util.UUID;
 @SuperBuilder
 @ToString
 public class PaymentDto {
+
     private String paymentNumber;
-
     private PaymentStatus status;
-
     private PaymentType type;
-
     private PaymentMethod method;
-
     private TreasuryAccountType treasuryAccountType;
-
     @NotNull
     @Positive(message = "Amount Most Be Bigger Than Zero")
     private BigDecimal amount;
-
     @NotNull
     private LocalDate paymentDate;
-
     private UUID personId;
-
     private String counterPartyPayment;
-
-
     private String description;
-
     private TreasuryAccount treasuryAccount;
-
     private JournalEntry journalEntry;
 
 }

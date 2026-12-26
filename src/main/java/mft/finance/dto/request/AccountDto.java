@@ -1,4 +1,4 @@
-package mft.finance.dto;
+package mft.finance.dto.request;
 
 import lombok.*;
 import lombok.experimental.SuperBuilder;
@@ -11,7 +11,6 @@ import mft.finance.enums.AccountType;
 @SuperBuilder
 @ToString
 public class AccountDto {
-
     private String code;
     private String name;
     private AccountType type;

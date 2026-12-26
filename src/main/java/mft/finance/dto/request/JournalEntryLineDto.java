@@ -1,4 +1,4 @@
-package mft.finance.dto;
+package mft.finance.dto.request;
 
 import lombok.*;
 import lombok.experimental.SuperBuilder;
