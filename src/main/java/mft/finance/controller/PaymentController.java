@@ -131,14 +131,14 @@ public class PaymentController {
                 .type(dto.getType())
                 .treasuryAccountType(dto.getTreasuryAccountType())
                 .method(dto.getMethod())
-                .status(dto.getStatus())
+//                .status(dto.getStatus())
                 .amount(dto.getAmount())
                 .paymentDate(dto.getPaymentDate())
                 .description(dto.getDescription())
                 .counterPartyPayment(dto.getCounterPartyPayment())
                 .personId(dto.getPersonId())
-                .treasuryAccount(dto.getTreasuryAccount())
-                .journalEntry(dto.getJournalEntry())
+//                .treasuryAccount(dto.getTreasuryAccount())
+//                .journalEntry(dto.getJournalEntry())
                 .build();
     }
 
@@ -148,14 +148,14 @@ public class PaymentController {
                 .type(entity.getType())
                 .treasuryAccountType(entity.getTreasuryAccountType())
                 .method(entity.getMethod())
-                .status(entity.getStatus())
+//                .status(entity.getStatus())
                 .amount(entity.getAmount())
                 .paymentDate(entity.getPaymentDate())
                 .description(entity.getDescription())
                 .counterPartyPayment(entity.getCounterPartyPayment())
                 .personId(entity.getPersonId())
-                .treasuryAccount(entity.getTreasuryAccount())
-                .journalEntry(entity.getJournalEntry())
+//                .treasuryAccount(entity.getTreasuryAccount())
+//                .journalEntry(entity.getJournalEntry())
                 .build();
     }
 }
