@@ -21,7 +21,7 @@ import java.util.UUID;
 @Setter
 @SuperBuilder
 public class Payment extends BaseEntity {
-    @Column(name = "payment_number" , length =  20 , nullable = false)
+    @Column(name = "payment_number" , length =  20 , nullable = false , unique = true)
     private String paymentNumber;
 
     @Enumerated(EnumType.STRING)
@@ -33,7 +33,7 @@ public class Payment extends BaseEntity {
     private TreasuryAccountType treasuryAccountType;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "paymnet_method" , nullable = false)
+    @Column(name = "payment_method" , nullable = false)
     private PaymentMethod method;
 
     @Enumerated(EnumType.STRING)
@@ -46,7 +46,7 @@ public class Payment extends BaseEntity {
     @Column(name = "payment_date" , length =  20, nullable = false)
     private LocalDate paymentDate;
 
-    @Column(name = "description" , length =  20)
+    @Column(name = "description" , length =  100)
     private String description;
 
     @Column(name = "counter_party_payment" , length =  20, nullable = false)

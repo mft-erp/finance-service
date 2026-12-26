@@ -17,7 +17,7 @@ import java.util.List;
 @SuperBuilder
 public class FiscalPeriod extends  BaseEntity {
 
-    @Column(name = "fiscal_name" , length =  50, nullable = false)
+    @Column(name = "fiscal_name" , length =  100, nullable = false)
     private String fiscalName;
 
     @Column(name = "start_date" , nullable = false)
@@ -30,5 +30,5 @@ public class FiscalPeriod extends  BaseEntity {
     private boolean close;
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "fiscalPeriod")
-    private List<JournalEntry> journalEntry;
+    private List<JournalEntry> journalEntries;
 }

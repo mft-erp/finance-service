@@ -16,7 +16,7 @@ import java.util.List;
 @Getter
 @Setter
 @SuperBuilder
-public class JournalEntry extends BaseEntity{
+public class JournalEntry extends BaseEntity {
 
     @Column(name = "entry_number", length = 20, nullable = false)
     private String entryNumber;
@@ -45,18 +45,18 @@ public class JournalEntry extends BaseEntity{
     @JoinColumn(name = "fiscal_period", nullable = false)
     private FiscalPeriod fiscalPeriod;
 
-    @OneToOne(fetch = FetchType.LAZY , mappedBy = "journalEntries")
+    @OneToOne(fetch = FetchType.LAZY, mappedBy = "journalEntries")
     private Payment payment;
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "reversal_of_id", unique = true)
     private JournalEntry reversalOf;
 
-    @OneToOne(mappedBy = "reversalOf")
-    @JoinColumn(name = "reversed_by", unique = true)
+    @OneToOne(mappedBy = "reversalOf", fetch = FetchType.LAZY)
+    @JoinColumn(name = "reversed_by")
     private JournalEntry reversedBy;
 
-    @OneToMany(mappedBy = "journalEntry",  fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "journalEntry", fetch = FetchType.LAZY)
     private List<JournalEntryLine> journalEntryLines;
 
     //این متد کمکی سطر را به سند اضافه میکند و هر دو طرف رابطه را پر میکند

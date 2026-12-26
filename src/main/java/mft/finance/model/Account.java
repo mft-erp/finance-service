@@ -17,14 +17,14 @@ import java.util.List;
 @SuperBuilder
 public class Account extends BaseEntity {
 
-    @Column(name = "code", length = 50, nullable = false)
+    @Column(name = "code", length = 50, nullable = false , unique = true)
     private String code;
 
     @Column(name = "name", length = 100, nullable = false)
     private String name;
 
     @Enumerated(EnumType.STRING)
-    @Column(name="account_type")
+    @Column(name="account_type" , nullable = false)
     private AccountType accountType;
 
     @Column(name = "is_active")
