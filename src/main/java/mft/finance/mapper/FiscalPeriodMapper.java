@@ -1,6 +1,6 @@
 package mft.finance.mapper;
 
-import mft.finance.dto.request.FiscalPeriodDto;
+import mft.finance.dto.request.FiscalPeriodDtoRequest;
 import mft.finance.model.FiscalPeriod;
 import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
@@ -10,5 +10,5 @@ import org.mapstruct.ReportingPolicy;
         unmappedTargetPolicy = ReportingPolicy.ERROR,
         unmappedSourcePolicy = ReportingPolicy.ERROR
 )
-public interface FiscalPeriodMapper extends BaseMapper<FiscalPeriod, FiscalPeriodDto>{
+public interface FiscalPeriodMapper extends BaseMapper<FiscalPeriod, FiscalPeriodDtoRequest>{
 }

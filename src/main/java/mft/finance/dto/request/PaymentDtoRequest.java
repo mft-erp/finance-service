@@ -1,7 +1,6 @@
 package mft.finance.dto.request;
 
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 import mft.finance.enums.PaymentMethod;
@@ -21,22 +20,31 @@ import java.util.UUID;
 @Setter
 @SuperBuilder
 @ToString
-public class PaymentDto {
+public class PaymentDtoRequest {
 
+    @NotBlank
+    @Size(max = 20)
     private String paymentNumber;
-    private PaymentStatus status;
-    private PaymentType type;
-    private PaymentMethod method;
-    private TreasuryAccountType treasuryAccountType;
     @NotNull
-    @Positive(message = "Amount Most Be Bigger Than Zero")
+    private PaymentType type;
+    @NotNull
+    private PaymentMethod method;
+    @NotNull
+    private TreasuryAccountType treasuryAccountType;
+    @NotNull @Positive @Digits(integer = 18, fraction = 2)
     private BigDecimal amount;
     @NotNull
     private LocalDate paymentDate;
+    @NotNull
     private UUID personId;
+    @NotBlank @Size(max = 20)
     private String counterPartyPayment;
+    @Size(max = 100)
     private String description;
-    private TreasuryAccount treasuryAccount;
-    private JournalEntry journalEntry;
+
+    @NotNull
+    private UUID treasuryAccountId;
+    private UUID journalEntryId;
+
 
 }

@@ -1,7 +1,7 @@
 package mft.finance.controller;
 
 import jakarta.validation.Valid;
-import mft.finance.dto.request.PaymentDto;
+import mft.finance.dto.request.PaymentDtoRequest;
 import mft.finance.enums.PaymentMethod;
 import mft.finance.enums.PaymentStatus;
 import mft.finance.enums.PaymentType;
@@ -62,14 +62,14 @@ public class PaymentController {
 
     @GetMapping("/new")
     public String showCreateForm(Model model) {
-        model.addAttribute("payment", new PaymentDto());
+        model.addAttribute("payment", new PaymentDtoRequest());
         prepareForm(model, null);
         return "payments/form";
     }
 
     @PostMapping
     public String createPayment(
-            @Valid @ModelAttribute("payment") PaymentDto paymentDto,
+            @Valid @ModelAttribute("payment") PaymentDtoRequest paymentDto,
             Model model,
             BindingResult bindingResult,
             RedirectAttributes redirectAttributes) {
@@ -125,7 +125,7 @@ public class PaymentController {
         model.addAttribute("pageTitle", (id == null) ? "Create" : "Edit");
     }
 
-    private Payment ToEntity(PaymentDto dto) {
+    private Payment ToEntity(PaymentDtoRequest dto) {
         return Payment.builder()
                 .paymentNumber(dto.getPaymentNumber())
                 .type(dto.getType())
@@ -142,8 +142,8 @@ public class PaymentController {
                 .build();
     }
 
-    private PaymentDto ToDto(Payment entity) {
-        return PaymentDto.builder()
+    private PaymentDtoRequest ToDto(Payment entity) {
+        return PaymentDtoRequest.builder()
                 .paymentNumber(entity.getPaymentNumber())
                 .type(entity.getType())
                 .treasuryAccountType(entity.getTreasuryAccountType())

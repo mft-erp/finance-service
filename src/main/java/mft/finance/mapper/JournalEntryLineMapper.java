@@ -1,6 +1,6 @@
 package mft.finance.mapper;
 
-import mft.finance.dto.request.JournalEntryLineDto;
+import mft.finance.dto.request.JournalEntryLineDtoRequest;
 import mft.finance.model.JournalEntryLine;
 import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
@@ -10,5 +10,5 @@ import org.mapstruct.ReportingPolicy;
         unmappedTargetPolicy = ReportingPolicy.ERROR,
         unmappedSourcePolicy = ReportingPolicy.ERROR
 )
-public interface JournalEntryLineMapper extends BaseMapper<JournalEntryLine, JournalEntryLineDto>{
+public interface JournalEntryLineMapper extends BaseMapper<JournalEntryLine, JournalEntryLineDtoRequest>{
 }
