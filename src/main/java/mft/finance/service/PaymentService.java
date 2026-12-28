@@ -7,7 +7,6 @@ import mft.finance.enums.PaymentStatus;
 import mft.finance.exception.PaymentNotFoundException;
 import mft.finance.mapper.PaymentMapper;
 import mft.finance.model.Payment;
-import mft.finance.model.TreasuryAccount;
 import mft.finance.repository.JournalEntryRepository;
 import mft.finance.repository.PaymentRepository;
 import mft.finance.repository.TreasuryAccountRepository;

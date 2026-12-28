@@ -1,6 +1,8 @@
 package mft.finance.controller;
 
 import jakarta.validation.Valid;
+import mft.finance.dto.request.JournalEntryLineRequest;
+import mft.finance.dto.response.JournalEntryLineResponse;
 import mft.finance.model.JournalEntryLine;
 import mft.finance.service.JournalEntryLineService;
 import org.springframework.http.ResponseEntity;
@@ -24,16 +26,16 @@ public class JournalEntryLineController {
     // ========================================
 
     @GetMapping
-    public ResponseEntity<List<JournalEntryLine>> findAll() {
+    public ResponseEntity<List<JournalEntryLineResponse>> findAll() {
         return ResponseEntity.ok(journalEntryLineService.findAll());
     }
 
     @GetMapping
-    public ResponseEntity<JournalEntryLine> findAll(
+    public ResponseEntity<JournalEntryLineResponse> findAll(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(required = false) String active) {
-        return ResponseEntity.ok((JournalEntryLine) journalEntryLineService.findAll(page, size, active));
+        return ResponseEntity.ok((JournalEntryLineResponse) journalEntryLineService.findAll(page, size, active));
     }
 
     // ========================================
@@ -41,7 +43,7 @@ public class JournalEntryLineController {
     // ========================================
 
     @GetMapping("/{id}")
-    public ResponseEntity<JournalEntryLine> findById(@PathVariable UUID id) {
+    public ResponseEntity<JournalEntryLineResponse> findById(@PathVariable UUID id) {
         return ResponseEntity.ok(journalEntryLineService.findById(id));
     }
     // ========================================
@@ -49,8 +51,8 @@ public class JournalEntryLineController {
     // ========================================
 
     @PostMapping
-    public ResponseEntity<JournalEntryLine> create(@Valid @RequestBody JournalEntryLine journalEntryLine) {
-        return ResponseEntity.ok(journalEntryLineService.create(journalEntryLine));
+    public ResponseEntity<JournalEntryLineResponse> create(@Valid @RequestBody JournalEntryLineRequest journalEntryLineRequest) {
+        return ResponseEntity.ok(journalEntryLineService.create(journalEntryLineRequest));
     }
 
     // ========================================
@@ -58,16 +60,16 @@ public class JournalEntryLineController {
     // ========================================
 
     @PutMapping("/{id}")
-    public ResponseEntity<JournalEntryLine> update(@PathVariable UUID id, @Valid @RequestBody JournalEntryLine journalEntryLine) {
-        return ResponseEntity.ok(journalEntryLineService.update(id, journalEntryLine));
+    public ResponseEntity<JournalEntryLineResponse> update(@PathVariable UUID id, @Valid @RequestBody JournalEntryLineRequest journalEntryLineRequest) {
+        return ResponseEntity.ok(journalEntryLineService.update(id, journalEntryLineRequest));
     }
     // ========================================
     // PATCH
     // ========================================
 
     @PatchMapping("/{id}")
-    public ResponseEntity<JournalEntryLine> patch(@PathVariable UUID id, @Valid @RequestBody JournalEntryLine journalEntryLine) {
-        return ResponseEntity.ok(journalEntryLineService.patch(id, journalEntryLine));
+    public ResponseEntity<JournalEntryLineResponse> patch(@PathVariable UUID id, @Valid @RequestBody JournalEntryLineRequest journalEntryLineRequest) {
+        return ResponseEntity.ok(journalEntryLineService.patch(id, journalEntryLineRequest));
     }
 
     // ========================================
