@@ -15,7 +15,7 @@ import java.time.LocalDate;
 @Setter
 @SuperBuilder
 @ToString
-public class FiscalPeriodDtoRequest {
+public class FiscalPeriodRequest {
 
     @NotBlank
     @Size(max = 100)

@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
-import mft.finance.enums.AccountType;
+import mft.finance.enums.TreasuryAccountType;
 
 import java.util.UUID;
 
@@ -15,18 +15,19 @@ import java.util.UUID;
 @Setter
 @SuperBuilder
 @ToString
-public class AccountDtoRequest {
-    @NotBlank
-    @Size(max = 50)
-    private String code;
-
-    @NotBlank @Size(max = 100)
-    private String name;
+public class TreasuryAccountRequest {
 
     @NotNull
-    private AccountType accountType;
+    private TreasuryAccountType type;
+
+    @NotBlank
+    @Size(max = 20)
+    private String accountNumber;
+
     @NotNull
     private Boolean active;
 
-    private UUID parentId;
+    @NotNull
+    private UUID ledgerAccountId;
+
 }

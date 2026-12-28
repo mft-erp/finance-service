@@ -2,23 +2,22 @@ package mft.finance.mapper;
 
 import mft.finance.model.BaseEntity;
 import org.mapstruct.Mapper;
+import org.mapstruct.MappingTarget;
 import org.mapstruct.ReportingPolicy;
 
 import java.util.List;
 
-@Mapper(
-        componentModel = "spring",
-        unmappedTargetPolicy = ReportingPolicy.ERROR,
-        unmappedSourcePolicy = ReportingPolicy.ERROR
-)
-public interface BaseMapper<E extends BaseEntity, D> {
 
-    E toEntity(D dto);
+public interface BaseMapper<E extends BaseEntity, R , S> {
 
-    D toDto(E entity);
+    E toEntity(R dto);
 
-    List<E> toEntityList(List<D> dtoList);
+    S toDto(E entity);
 
-    List<D>  toDtoList(List<E> entityList);
+    List<E> toEntityList(List<R> requestList);
+
+    List<S>  toDtoList(List<E> entityList);
+
+    void updateEntity(R request, @MappingTarget E entity);
 
 }

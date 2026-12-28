@@ -1,50 +1,48 @@
-package mft.finance.dto.request;
+package mft.finance.dto.response;
 
-import jakarta.validation.constraints.*;
 import lombok.*;
-import lombok.experimental.SuperBuilder;
 import mft.finance.enums.PaymentMethod;
 import mft.finance.enums.PaymentStatus;
 import mft.finance.enums.PaymentType;
 import mft.finance.enums.TreasuryAccountType;
-import mft.finance.model.JournalEntry;
-import mft.finance.model.TreasuryAccount;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
 
-@NoArgsConstructor
 @AllArgsConstructor
+@NoArgsConstructor
 @Getter
 @Setter
+@Builder
 @SuperBuilder
-@ToString
-public class PaymentDtoRequest {
+public class PaymentResponse {
 
-    @NotBlank
-    @Size(max = 20)
+    private UUID id;
+
     private String paymentNumber;
-    @NotNull
-    private PaymentType type;
-    @NotNull
-    private PaymentMethod method;
-    @NotNull
+
+    private PaymentStatus paymentStatus;
+
+    private PaymentType paymentType;
+
+    private PaymentMethod paymentMethod;
+
     private TreasuryAccountType treasuryAccountType;
-    @NotNull @Positive @Digits(integer = 18, fraction = 2)
+
     private BigDecimal amount;
-    @NotNull
+
     private LocalDate paymentDate;
-    @NotNull
+
     private UUID personId;
-    @NotBlank @Size(max = 20)
+
     private String counterPartyPayment;
-    @Size(max = 100)
+
     private String description;
 
-    @NotNull
     private UUID treasuryAccountId;
+
+    private String treasuryAccountNumber;
+
     private UUID journalEntryId;
-
-
 }

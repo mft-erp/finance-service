@@ -14,20 +14,25 @@ import java.util.UUID;
 @Setter
 @SuperBuilder
 @ToString
-public class JournalEntryLineDtoRequest {
+public class JournalEntryLineRequest {
 
     @NotNull @Positive
     @Digits(integer = 18, fraction = 2)
     private BigDecimal amount;
+
     @NotNull
     private EntrySide side;
+
     @NotBlank
     @Size(max = 100)
     private String description;
+
     @NotNull @Positive
     private Long departmentId;
+
     @NotNull
     private UUID accountId;
+
     @NotNull
     private UUID journalEntryId;
 

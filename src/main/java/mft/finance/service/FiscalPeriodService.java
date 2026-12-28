@@ -1,5 +1,8 @@
 package mft.finance.service;
 
+import mft.finance.dto.request.FiscalPeriodRequest;
+import mft.finance.dto.response.FiscalPeriodResponse;
+import mft.finance.mapper.FiscalPeriodMapper;
 import mft.finance.model.FiscalPeriod;
 import mft.finance.model.TreasuryAccount;
 import mft.finance.repository.FiscalPeriodRepository;
@@ -17,49 +20,54 @@ import java.util.UUID;
 @Transactional
 public class FiscalPeriodService {
     private final FiscalPeriodRepository fiscalPeriodRepository;
+    private final FiscalPeriodMapper fiscalPeriodMapper;
 
-    public FiscalPeriodService(FiscalPeriodRepository fiscalPeriodRepository) {
+    public FiscalPeriodService(FiscalPeriodRepository fiscalPeriodRepository, FiscalPeriodMapper fiscalPeriodMapper) {
         this.fiscalPeriodRepository = fiscalPeriodRepository;
+        this.fiscalPeriodMapper = fiscalPeriodMapper;
     }
 
     @Transactional(readOnly = true)
-    public List<FiscalPeriod> findAll() {
-        return fiscalPeriodRepository.findAll();
+    public List<FiscalPeriodResponse> findAll() {
+        return fiscalPeriodMapper.toDtoList(fiscalPeriodRepository.findAll());
     }
 
     @Transactional(readOnly = true)
-    public Page<FiscalPeriod> findAll(int page, int size, String sortField){
+    public Page<FiscalPeriodResponse> findAll(int page, int size, String sortField){
         Pageable pageable = PageRequest.of(
                 page,
                 size,
                 Sort.by(sortField));
-        return fiscalPeriodRepository.findAll(pageable);
+        return fiscalPeriodRepository.findAll(pageable).map(fiscalPeriodMapper::toDto);
     }
 
     @Transactional(readOnly = true)
-    public FiscalPeriod findById(UUID id) {
-        return fiscalPeriodRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("FiscalPeriod Not Found"));
+    public FiscalPeriodResponse findById(UUID id) {
+        return fiscalPeriodMapper.toDto(getFiscalPeriod(id));
     }
 
-    public FiscalPeriod create(FiscalPeriod fiscalPeriod) {
-        fiscalPeriodRepository.save(fiscalPeriod);
-        return fiscalPeriod;
+    public FiscalPeriodResponse create(FiscalPeriodRequest request) {
+        FiscalPeriod fiscalPeriod = fiscalPeriodMapper.toEntity(request);
+        return  fiscalPeriodMapper.toDto(fiscalPeriodRepository.save(fiscalPeriod));
     }
 
-    public FiscalPeriod update(UUID id, FiscalPeriod fiscalPeriod) {
-        findById(id);
-        fiscalPeriodRepository.save(fiscalPeriod);
-        return fiscalPeriod;
+    public FiscalPeriodResponse update(UUID id, FiscalPeriodRequest request) {
+        FiscalPeriod  period = getFiscalPeriod(id);
+        fiscalPeriodMapper.updateEntity(request,period);
+        return   fiscalPeriodMapper.toDto(fiscalPeriodRepository.save(period));
+
     }
 
-    public FiscalPeriod patch(UUID id, FiscalPeriod fiscalPeriod) {
-        findById(id);
-        return fiscalPeriodRepository.save(fiscalPeriod);
+    public FiscalPeriodResponse patch(UUID id, FiscalPeriodRequest request) {
+       return update(id, request);
     }
 
     public void deleteById(UUID id) {
-        findById(id);
-        fiscalPeriodRepository.deleteById(id);
+        fiscalPeriodRepository.delete(getFiscalPeriod(id));
+    }
+
+    private FiscalPeriod getFiscalPeriod(UUID id){
+        return fiscalPeriodRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("FiscalPeriod Not Found"));
     }
 }

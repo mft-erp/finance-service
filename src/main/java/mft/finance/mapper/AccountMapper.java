@@ -1,6 +1,7 @@
 package mft.finance.mapper;
 
-import mft.finance.dto.request.AccountDtoRequest;
+import mft.finance.dto.request.AccountRequest;
+import mft.finance.dto.response.AccountResponse;
 import mft.finance.model.Account;
 import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
@@ -10,5 +11,5 @@ import org.mapstruct.ReportingPolicy;
         unmappedTargetPolicy = ReportingPolicy.ERROR,
         unmappedSourcePolicy = ReportingPolicy.ERROR
 )
-public interface AccountMapper extends BaseMapper<Account, AccountDtoRequest> {
+public interface AccountMapper extends BaseMapper<Account, AccountRequest, AccountResponse> {
 }
