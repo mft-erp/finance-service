@@ -2,11 +2,12 @@ package mft.finance.controller;
 
 import jakarta.validation.Valid;
 import mft.finance.dto.request.PaymentRequest;
+import mft.finance.dto.response.PaymentResponse;
+import mft.finance.dto.response.TreasuryAccountResponse;
 import mft.finance.enums.PaymentMethod;
 import mft.finance.enums.PaymentStatus;
 import mft.finance.enums.PaymentType;
-import mft.finance.model.Payment;
-import mft.finance.model.TreasuryAccount;
+import mft.finance.mapper.PaymentMapper;
 import mft.finance.service.PaymentService;
 import mft.finance.service.TreasuryAccountService;
 import org.springframework.stereotype.Controller;
@@ -24,7 +25,7 @@ public class PaymentController {
     private final PaymentService paymentService;
     private final TreasuryAccountService treasuryAccountService;
 
-    public PaymentController(PaymentService paymentService, TreasuryAccountService treasuryAccountService) {
+    public PaymentController(PaymentService paymentService, TreasuryAccountService treasuryAccountService, PaymentMapper paymentMapper) {
         this.paymentService = paymentService;
         this.treasuryAccountService = treasuryAccountService;
     }
@@ -50,7 +51,7 @@ public class PaymentController {
 
 
     @ModelAttribute("treasuryAccounts")
-    public List<TreasuryAccount> getTreasuryAccounts() {
+    public List<TreasuryAccountResponse> getTreasuryAccounts() {
         return treasuryAccountService.findAll();
     }
 
@@ -69,7 +70,7 @@ public class PaymentController {
 
     @PostMapping
     public String createPayment(
-            @Valid @ModelAttribute("payment") PaymentRequest paymentDto,
+            @Valid @ModelAttribute("payment") PaymentRequest request,
             Model model,
             BindingResult bindingResult,
             RedirectAttributes redirectAttributes) {
@@ -77,15 +78,14 @@ public class PaymentController {
             prepareForm(model, null);
             return "payments/form";
         }
-        Payment payment = ToEntity(paymentDto);
-        paymentService.create(payment);
+        paymentService.create(request);
         redirectAttributes.addFlashAttribute("successMessage", "Payment created successfully");
         return "redirect:/payments";
     }
 
     @GetMapping("/{id}/edit")
     public String showEditForm(@PathVariable UUID id, Model model) {
-        Payment payment = paymentService.findById(id);
+        PaymentResponse payment = paymentService.findById(id);
         model.addAttribute("payment", payment);
         prepareForm(model, id);
         return "payments/form";
@@ -93,7 +93,7 @@ public class PaymentController {
 
     @PutMapping("/{id}")
     public String editPayment(@PathVariable UUID id,
-                              @Valid @ModelAttribute("payment") Payment payment,
+                              @Valid @ModelAttribute("payment") PaymentRequest request,
                               Model model,
                               BindingResult bindingResult,
                               RedirectAttributes redirectAttributes) {
@@ -101,7 +101,7 @@ public class PaymentController {
             prepareForm(model, id);
             return "payments/form";
         }
-        paymentService.update(id, payment);
+        paymentService.update(id, request);
         redirectAttributes.addFlashAttribute("successMessage", "Payment updated successfully");
         return "redirect:/payments";
     }
@@ -125,37 +125,4 @@ public class PaymentController {
         model.addAttribute("pageTitle", (id == null) ? "Create" : "Edit");
     }
 
-    private Payment ToEntity(PaymentRequest dto) {
-        return Payment.builder()
-                .paymentNumber(dto.getPaymentNumber())
-                .type(dto.getType())
-                .treasuryAccountType(dto.getTreasuryAccountType())
-                .method(dto.getMethod())
-//                .status(dto.getStatus())
-                .amount(dto.getAmount())
-                .paymentDate(dto.getPaymentDate())
-                .description(dto.getDescription())
-                .counterPartyPayment(dto.getCounterPartyPayment())
-                .personId(dto.getPersonId())
-//                .treasuryAccount(dto.getTreasuryAccount())
-//                .journalEntry(dto.getJournalEntry())
-                .build();
-    }
-
-    private PaymentRequest ToDto(Payment entity) {
-        return PaymentRequest.builder()
-                .paymentNumber(entity.getPaymentNumber())
-                .type(entity.getType())
-                .treasuryAccountType(entity.getTreasuryAccountType())
-                .method(entity.getMethod())
-//                .status(entity.getStatus())
-                .amount(entity.getAmount())
-                .paymentDate(entity.getPaymentDate())
-                .description(entity.getDescription())
-                .counterPartyPayment(entity.getCounterPartyPayment())
-                .personId(entity.getPersonId())
-//                .treasuryAccount(entity.getTreasuryAccount())
-//                .journalEntry(entity.getJournalEntry())
-                .build();
-    }
 }
