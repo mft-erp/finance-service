@@ -1,9 +1,9 @@
 package mft.finance.controller;
 
 import jakarta.validation.Valid;
-import mft.finance.model.TreasuryAccount;
+import mft.finance.dto.request.TreasuryAccountRequest;
+import mft.finance.dto.response.TreasuryAccountResponse;
 import mft.finance.service.TreasuryAccountService;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,16 +24,16 @@ public class TreasuryAccountController {
     // ========================================
 
     @GetMapping
-    public ResponseEntity<List<TreasuryAccount>> findAll(){
+    public ResponseEntity<List<TreasuryAccountResponse>> findAll(){
         return  ResponseEntity.ok(treasuryAccountService.findAll());
     }
 
     @GetMapping
-    public ResponseEntity<TreasuryAccount> findAll(
+    public ResponseEntity<TreasuryAccountResponse> findAll(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
-            @RequestParam(required = false) String active){
-        return ResponseEntity.ok((TreasuryAccount) treasuryAccountService.findAll(page, size , active));
+            @RequestParam(required = false) String sortField){
+        return ResponseEntity.ok((TreasuryAccountResponse) treasuryAccountService.findAll(page, size , sortField));
     }
 
     // ========================================
@@ -41,7 +41,7 @@ public class TreasuryAccountController {
     // ========================================
 
     @GetMapping("/{id}")
-    public ResponseEntity<TreasuryAccount> findById(@PathVariable UUID id){
+    public ResponseEntity<TreasuryAccountResponse> findById(@PathVariable UUID id){
         return ResponseEntity.ok(treasuryAccountService.findById(id));
     }
 
@@ -50,7 +50,7 @@ public class TreasuryAccountController {
     // ========================================
 
     @PostMapping
-    public ResponseEntity<TreasuryAccount> create(@Valid @RequestBody TreasuryAccount treasuryAccount){
+    public ResponseEntity<TreasuryAccountResponse> create(@Valid @RequestBody TreasuryAccountRequest treasuryAccount){
         return ResponseEntity.ok( treasuryAccountService.create(treasuryAccount));
     }
 
@@ -59,7 +59,7 @@ public class TreasuryAccountController {
     // ========================================
 
     @PutMapping("/{id}")
-    public ResponseEntity<TreasuryAccount> update(@PathVariable UUID id, @Valid @RequestBody TreasuryAccount treasuryAccount){
+    public ResponseEntity<TreasuryAccountResponse> update(@PathVariable UUID id, @Valid @RequestBody TreasuryAccountRequest treasuryAccount){
         return ResponseEntity.ok(treasuryAccountService.update(id, treasuryAccount));
     }
 
@@ -68,7 +68,7 @@ public class TreasuryAccountController {
     // ========================================
 
     @PatchMapping("/{id}")
-    public ResponseEntity<TreasuryAccount> patch(@PathVariable UUID id, @Valid @RequestBody TreasuryAccount treasuryAccount){
+    public ResponseEntity<TreasuryAccountResponse> patch(@PathVariable UUID id, @Valid @RequestBody TreasuryAccountRequest treasuryAccount){
         return  ResponseEntity.ok(treasuryAccountService.patch(id, treasuryAccount));
     }
 

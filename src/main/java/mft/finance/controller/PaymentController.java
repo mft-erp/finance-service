@@ -7,7 +7,9 @@ import mft.finance.dto.response.TreasuryAccountResponse;
 import mft.finance.enums.PaymentMethod;
 import mft.finance.enums.PaymentStatus;
 import mft.finance.enums.PaymentType;
+import mft.finance.enums.TreasuryAccountType;
 import mft.finance.mapper.PaymentMapper;
+import mft.finance.model.TreasuryAccount;
 import mft.finance.service.PaymentService;
 import mft.finance.service.TreasuryAccountService;
 import org.springframework.stereotype.Controller;
@@ -46,9 +48,10 @@ public class PaymentController {
         return PaymentType.values();
     }
 
-//    @ModelAttribute("treasuryAccounts")
-//    public TreasuryAccountType[] getAccounts() {return TreasuryAccountType.values();}
-
+    @ModelAttribute("accountType")
+    public TreasuryAccountType[] getAccountTypes() {
+        return TreasuryAccountType.values();
+    }
 
     @ModelAttribute("treasuryAccounts")
     public List<TreasuryAccountResponse> getTreasuryAccounts() {
