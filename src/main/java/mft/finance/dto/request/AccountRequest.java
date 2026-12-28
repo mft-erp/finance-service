@@ -25,6 +25,7 @@ public class AccountRequest {
 
     @NotNull
     private AccountType accountType;
+
     @NotNull
     private Boolean active;
 

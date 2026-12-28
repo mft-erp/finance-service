@@ -1,5 +1,8 @@
 package mft.finance.service;
 
+import mft.finance.dto.request.AccountRequest;
+import mft.finance.dto.response.AccountResponse;
+import mft.finance.mapper.AccountMapper;
 import mft.finance.model.Account;
 import mft.finance.repository.AccountRepository;
 import org.springframework.data.domain.Page;
@@ -16,51 +19,54 @@ import java.util.UUID;
 @Transactional
 public class AccountService {
     private final AccountRepository accountRepository;
+    private final AccountMapper accountMapper;
 
-    public AccountService(AccountRepository accountRepository) {
+    public AccountService(AccountRepository accountRepository, AccountMapper accountMapper) {
         this.accountRepository = accountRepository;
+        this.accountMapper = accountMapper;
     }
 
     @Transactional(readOnly = true)
-    public List<Account> findAll() {
-        return accountRepository.findAll();
+    public List<AccountResponse> findAll() {
+        return accountMapper.toDtoList(accountRepository.findAll());
     }
 
     @Transactional(readOnly = true)
-    public Page<Account> findAll(int page, int size, String sortField) {
+    public Page<AccountResponse> findAll(int page, int size, String sortField) {
         Pageable pageable = PageRequest.of(
                 page,
                 size,
                 Sort.by(sortField));
-        return accountRepository.findAll(pageable);
+        return accountRepository.findAll(pageable).map(accountMapper::toDto);
     }
 
     @Transactional(readOnly = true)
-    public Account findById(UUID id) {
-        return accountRepository.findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException("Account not found"));
+    public AccountResponse findById(UUID id) {
+        return accountMapper.toDto(getAccount(id));
     }
 
-    public Account create(Account account) {
-        accountRepository.save(account);
-        return account;
+    public AccountResponse create(AccountRequest request) {
+        Account account = accountMapper.toEntity(request);
+        return accountMapper.toDto(accountRepository.save(account));
     }
 
-    public Account update(UUID id, Account account) {
-        findById(id);
-        accountRepository.save(account);
-        return account;
+    public AccountResponse update(UUID id, AccountRequest request) {
+        Account account = getAccount(id);
+        accountMapper.updateEntity(request, account);
+        return accountMapper.toDto(accountRepository.save(account));
     }
 
-    public Account patch(UUID id, Account account) {
-        findById(id);
-        accountRepository.save(account);
-        return account;
+    public AccountResponse patch(UUID id, AccountRequest request) {
+        return update(id, request);
     }
 
     public void deleteById(UUID id) {
-        findById(id);
-        accountRepository.deleteById(id);
+        accountRepository.delete(getAccount(id));
+    }
+
+    private Account getAccount(UUID id) {
+        return accountRepository.findById(id)
+                .orElseThrow(()
+                        -> new RuntimeException("Account not found"));
     }
 }
